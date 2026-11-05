@@ -32,6 +32,8 @@ try {
 }
 
 export const AstraTest = {
+  /** This SDK's version (set by sdks/publish.sh). */
+  version: "0.1.1",
   /** Starts Astra Test. Call once, before your app renders. Then wrap your app in <AstraTestProvider>. */
   start(key: string, options: AstraTestOptions = {}) {
     if (s.key) return;
@@ -40,7 +42,7 @@ export const AstraTest = {
     try { setOwnHost(new URL(options.host ?? "https://astratest.dev").host); } catch { /* keep default */ }
     if (options.captureLogs !== false) patchConsole();
     if (options.captureNetwork !== false) patchXhr();
-    if (options.appVersion) post("/v1/builds", { key, platform: Platform.OS, version: options.appVersion, build: options.build ?? "" }).catch(() => undefined);
+    if (options.appVersion) post("/v1/builds", { key, platform: Platform.OS, version: options.appVersion, build: options.build ?? "", sdk: "react-native", sdkVersion: AstraTest.version }).catch(() => undefined);
   },
   /** Says who is testing, so reports show their name and they can be asked if a fix works. */
   identify(user: { id?: string; email?: string; name?: string }) {
