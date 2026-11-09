@@ -1,6 +1,6 @@
 {
   "name": "@astratest/react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "In-app bug reporting for Astra Test. Testers report from inside your app; a screenshot, requests, logs and device details are attached.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
