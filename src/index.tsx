@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { Dimensions, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { log as addLog, logs, network, patchConsole, patchXhr, setOwnHost } from "./capture";
 
-export type AstraTestOptions = {
+export type OuchOptions = {
   /** Your app's version, such as "1.4.0". */
   appVersion?: string;
   /** Your build number. */
@@ -20,7 +20,7 @@ export type AstraTestOptions = {
 export type SentReport = { ref: string; url?: string; title?: string };
 
 const COBALT = "#2F55D4", MIDNIGHT = "#0E1A3D";
-const s: { key?: string; options: AstraTestOptions; reporter: Record<string, string>; testCase?: string; screen?: string; open?: () => void; capture?: () => Promise<string | undefined> } = { options: {}, reporter: {} };
+const s: { key?: string; options: OuchOptions; reporter: Record<string, string>; testCase?: string; screen?: string; open?: () => void; capture?: () => Promise<string | undefined> } = { options: {}, reporter: {} };
 
 // react-native-view-shot is optional: with it, reports carry a screenshot.
 let captureRef: ((ref: unknown, opts: object) => Promise<string>) | undefined;
@@ -31,24 +31,24 @@ try {
   captureRef = undefined;
 }
 
-export const AstraTest = {
+export const Ouch = {
   /** This SDK's version (set by sdks/publish.sh). */
-  version: "0.1.1",
-  /** Starts Astra Test. Call once, before your app renders. Then wrap your app in <AstraTestProvider>. */
-  start(key: string, options: AstraTestOptions = {}) {
+  version: "0.3.0",
+  /** Starts Ouch. Call once, before your app renders. Then wrap your app in <OuchProvider>. */
+  start(key: string, options: OuchOptions = {}) {
     if (s.key) return;
-    if (!/^pk_(test|live)_[0-9a-f]{24}$/.test(key)) { console.warn("[AstraTest] That isn't a project key. Copy it from SDK setup in Astra Test."); return; }
+    if (!/^pk_(test|live)_[0-9a-f]{24}$/.test(key)) { console.warn("[Ouch] That isn't a project key. Copy it from SDK setup in Ouch."); return; }
     s.key = key; s.options = options;
-    try { setOwnHost(new URL(options.host ?? "https://astratest.dev").host); } catch { /* keep default */ }
+    try { setOwnHost(new URL(options.host ?? "https://ouch.dev").host); } catch { /* keep default */ }
     if (options.captureLogs !== false) patchConsole();
     if (options.captureNetwork !== false) patchXhr();
-    if (options.appVersion) post("/v1/builds", { key, platform: Platform.OS, version: options.appVersion, build: options.build ?? "", sdk: "react-native", sdkVersion: AstraTest.version }).catch(() => undefined);
+    if (options.appVersion) post("/v1/builds", { key, platform: Platform.OS, version: options.appVersion, build: options.build ?? "", sdk: "react-native", sdkVersion: Ouch.version }).catch(() => undefined);
   },
   /** Says who is testing, so reports show their name and they can be asked if a fix works. */
   identify(user: { id?: string; email?: string; name?: string }) {
     s.reporter = Object.fromEntries(Object.entries(user).filter(([, v]) => !!v)) as Record<string, string>;
   },
-  /** The test case being run, such as "UAT-02". */
+  /** The test case being run, such as "UOU-02". */
   setTestCase(ref?: string) { s.testCase = ref; },
   /** The screen the user is on, such as "Checkout". Call it from your navigation's state listener. */
   setScreen(name?: string) { s.screen = name; },
@@ -87,14 +87,14 @@ function payload(description: string, screenshot?: string) {
 }
 
 async function post(path: string, body: object) {
-  const res = await fetch(`${s.options.host ?? "https://astratest.dev"}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const res = await fetch(`${s.options.host ?? "https://ouch.dev"}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = (await res.json().catch(() => ({}))) as { ref?: string; url?: string; title?: string; error?: string };
   if (!res.ok) throw new Error(j.error ?? `Couldn't send the report (${res.status})`);
   return j;
 }
 
 async function send(description: string, screenshot?: string): Promise<SentReport> {
-  if (!s.key) throw new Error("Astra Test isn't started");
+  if (!s.key) throw new Error("Ouch isn't started");
   const j = await post("/v1/reports", payload(description, screenshot));
   if (!j.ref) throw new Error(j.error ?? "Couldn't send the report");
   return { ref: j.ref, url: j.url, title: j.title };
@@ -103,13 +103,13 @@ async function send(description: string, screenshot?: string): Promise<SentRepor
 const Masking = createContext(false);
 
 /** Covers its children in report screenshots. Wrap password fields and anything private in it. */
-export function AstraPrivate({ children }: { children: React.ReactNode }) {
+export function OuchPrivate({ children }: { children: React.ReactNode }) {
   const masking = useContext(Masking);
   return <View>{children}{masking && <View style={[StyleSheet.absoluteFill, { backgroundColor: "#000" }]} />}</View>;
 }
 
 /** Wrap your whole app in this, inside your providers. Adds the Report button and the report sheet. */
-export function AstraTestProvider({ children }: { children: React.ReactNode }) {
+export function OuchProvider({ children }: { children: React.ReactNode }) {
   const root = useRef<View>(null);
   const [open, setOpen] = useState(false);
   const [masking, setMasking] = useState(false);
@@ -208,4 +208,4 @@ const st = StyleSheet.create({
   done: { alignSelf: "flex-end", padding: 8 },
 });
 
-export default AstraTest;
+export default Ouch;

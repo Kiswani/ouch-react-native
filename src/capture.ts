@@ -10,7 +10,7 @@ export class Ring<T> {
 
 export const logs = new Ring<LogLine>(200);
 export const network = new Ring<NetCall>(100);
-let ownHost = "astratest.dev";
+let ownHost = "ouch.dev";
 export const setOwnHost = (h: string) => { ownHost = h; };
 
 const str = (a: unknown) => {
@@ -21,7 +21,7 @@ const str = (a: unknown) => {
 
 export function log(level: string, message: string) {
   const m = message.slice(0, 2000);
-  if (!m.trim() || m.startsWith("[AstraTest]")) return;
+  if (!m.trim() || m.startsWith("[Ouch]")) return;
   logs.push({ level, message: m, at: Date.now() });
 }
 
@@ -58,13 +58,13 @@ export function patchXhr() {
   if (!X) return;
   xhrPatched = true;
   const open = X.prototype.open, send = X.prototype.send;
-  X.prototype.open = function (this: XMLHttpRequest & { __astra?: { m: string; u: string; t: number } }, method: string, url: string | URL, ...rest: unknown[]) {
-    this.__astra = { m: method, u: String(url), t: 0 };
+  X.prototype.open = function (this: XMLHttpRequest & { __ouch?: { m: string; u: string; t: number } }, method: string, url: string | URL, ...rest: unknown[]) {
+    this.__ouch = { m: method, u: String(url), t: 0 };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return (open as any).call(this, method, url, ...rest);
   } as typeof open;
-  X.prototype.send = function (this: XMLHttpRequest & { __astra?: { m: string; u: string; t: number } }, body?: unknown) {
-    const a = this.__astra;
+  X.prototype.send = function (this: XMLHttpRequest & { __ouch?: { m: string; u: string; t: number } }, body?: unknown) {
+    const a = this.__ouch;
     if (a) {
       a.t = Date.now();
       this.addEventListener("loadend", () => record(a.m, a.u, this.status, Date.now() - a.t));

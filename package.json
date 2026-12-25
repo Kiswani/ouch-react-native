@@ -1,7 +1,7 @@
 {
-  "name": "@astratest/react-native",
-  "version": "0.1.1",
-  "description": "In-app bug reporting for Astra Test. Testers report from inside your app; a screenshot, requests, logs and device details are attached.",
+  "name": "ouch-react-native",
+  "version": "0.3.0",
+  "description": "In-app bug reporting for Ouch. Testers report from inside your app; a screenshot, requests, logs and device details are attached.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "files": [
@@ -11,7 +11,7 @@
     "LICENSE"
   ],
   "license": "MIT",
-  "homepage": "https://astratest.dev",
+  "homepage": "https://ouch.dev",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
@@ -36,14 +36,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kiswani/astra-test-react-native"
+    "url": "https://github.com/Kiswani/ouch-react-native"
   },
   "keywords": [
     "bug reporting",
     "uat",
     "feedback",
     "react-native",
-    "astra test"
+    "ouch"
   ],
   "publishConfig": {
     "access": "public"

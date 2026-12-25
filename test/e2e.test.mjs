@@ -1,10 +1,10 @@
 /**
  * End-to-end smoke test for the React Native SDK.
  *
- * Sends a real report to the Astra Test ingest server when ASTRA_E2E_KEY is set
+ * Sends a real report to the Ouch ingest server when OUCH_E2E_KEY is set
  * (pointing at a demo project). Skipped otherwise, so `npm test` in CI stays fast.
  *
- * Run:  ASTRA_E2E_KEY=pk_test_… node test/e2e.test.mjs
+ * Run:  OUCH_E2E_KEY=pk_test_… node test/e2e.test.mjs
  *
  * This runs in plain Node (no React Native runtime), so it exercises the payload
  * shape, the HTTP call and the server's validation — the same surface the Flutter
@@ -12,13 +12,13 @@
  */
 import assert from "node:assert/strict";
 
-const key = process.env.ASTRA_E2E_KEY;
+const key = process.env.OUCH_E2E_KEY;
 if (!key) {
-  console.log("skip: set ASTRA_E2E_KEY to run the end-to-end test");
+  console.log("skip: set OUCH_E2E_KEY to run the end-to-end test");
   process.exit(0);
 }
 
-const host = process.env.ASTRA_E2E_HOST ?? "https://astratest.dev";
+const host = process.env.OUCH_E2E_HOST ?? "https://ouch.dev";
 
 // -- 1. Build a payload that mirrors what the SDK sends from a real app ----------
 
@@ -42,12 +42,12 @@ const payload = {
   network: [
     { method: "POST", url: "https://api.example.com/v1/cart", status: 500, durationMs: 2909, at: Date.now() },
   ],
-  reporter: { email: "sdk-e2e@astratest.dev", name: "React Native SDK e2e" },
+  reporter: { email: "sdk-e2e@ouch.dev", name: "React Native SDK e2e" },
   testCaseRef: undefined,
   screenshot: undefined,
 };
 
-// -- 2. Send the build beacon (mirrors AstraTest.start with appVersion) ----------
+// -- 2. Send the build beacon (mirrors Ouch.start with appVersion) ----------
 
 const buildRes = await fetch(`${host}/v1/builds`, {
   method: "POST",
@@ -75,5 +75,5 @@ const res = await fetch(`${host}/v1/reports`, {
 });
 const json = await res.json();
 assert.ok(res.ok, `report failed ${res.status}: ${json.error ?? ""}`);
-assert.ok(json.ref && json.ref.startsWith("AT-"), `expected AT- ref, got ${json.ref}`);
+assert.ok(json.ref && json.ref.startsWith("OU-"), `expected OU- ref, got ${json.ref}`);
 console.log(`ok: sent ${json.ref}`);
