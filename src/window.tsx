@@ -223,7 +223,7 @@ export function Banner({ refId, after, branded, onGone }: { refId: string; after
     return () => a.stop();
   }, [at, onGone]);
   return (
-    <Animated.View pointerEvents="none" style={[st.banner, { top: topInset() + 6, transform: [{ translateY: at.interpolate({ inputRange: [0, 1], outputRange: [-190, 0] }) }] }]}>
+    <Animated.View pointerEvents="none" style={[st.banner, { backgroundColor: ink.sheet, top: topInset() + 6, transform: [{ translateY: at.interpolate({ inputRange: [0, 1], outputRange: [-190, 0] }) }] }]}>
       <View style={{ borderRadius: 26, overflow: "hidden", backgroundColor: ink.sheet, paddingVertical: 14, paddingLeft: 19, paddingRight: branded ? 116 : 19 }}>
         <View style={StyleSheet.absoluteFill}><Image source={ink.dark ? ART.silkDark : ART.silk} resizeMode="cover" fadeDuration={0} style={{ width: "100%", height: "100%" }} /></View>
         {branded && <Image source={ART.he} fadeDuration={0} style={{ position: "absolute", right: -40, top: -5, width: 158, height: 197.5 }} />}
@@ -277,7 +277,7 @@ const st = StyleSheet.create({
   sheet: { width: "100%", maxWidth: 480, borderTopLeftRadius: 32, borderTopRightRadius: 32, overflow: "hidden" },
   evidence: { flexDirection: "row", alignItems: "center", marginTop: 12, padding: 9, minHeight: 80, borderRadius: 20 },
   fab: { position: "absolute", right: 16, bottom: 44, borderRadius: 23, backgroundColor: "#0E0E12" },
-  banner: { position: "absolute", left: 12, right: 12, maxWidth: 420, alignSelf: "center", borderRadius: 26, shadowColor: "#141840", shadowOpacity: 0.28, shadowRadius: 22, shadowOffset: { width: 0, height: 14 } },
+  banner: { position: "absolute", left: 12, right: 12, maxWidth: 420, alignSelf: "center", borderRadius: 26, elevation: 12, shadowColor: "#141840", shadowOpacity: 0.28, shadowRadius: 22, shadowOffset: { width: 0, height: 14 } },
   liftDark: { shadowColor: "#0E0E12", shadowOpacity: 0.22, shadowRadius: 8, shadowOffset: { width: 0, height: 6 }, elevation: 5 },
   liftLight: { shadowColor: "#1E1E50", shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 4 }, elevation: 1 },
   liftCard: { shadowColor: "#000", shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 14 }, elevation: 14 },
