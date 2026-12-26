@@ -153,7 +153,7 @@ function Write(p: WindowProps & { ink: Ink; foot: number }) {
         </View>
         <Push ink={ink} label={p.picked ? "Change" : "Point at it"} onPress={p.onPoint} height={38} size={15} radius={13} style={{ marginLeft: 8 }} />
       </View>
-      <View style={{ marginTop: 8, marginHorizontal: -4, padding: 4, borderRadius: 24, backgroundColor: on ? (ink.dark ? "rgba(124,136,255,0.18)" : "rgba(72,87,252,0.16)") : "transparent" }}>
+      <View style={{ marginTop: 8, marginHorizontal: -4, borderWidth: 4, borderRadius: 24, borderColor: on ? (ink.dark ? "#2C2E47" : "#E2E4FE") : "transparent" }}>
         <TextInput ref={field} value={p.text} onChangeText={p.setText} onFocus={() => setOn(true)} onBlur={() => setOn(false)} multiline placeholder="Say it in your own words" placeholderTextColor={ink.quiet} accessibilityLabel="What happened?" maxFontSizeMultiplier={1.3} selectionColor={ink.ring} keyboardAppearance={ink.dark ? "dark" : "light"}
           style={{ height: 96, borderRadius: 20, borderWidth: on ? 2 : 1, borderColor: on ? ink.ring : ink.line, backgroundColor: ink.field, color: ink.text, fontSize: 18, paddingHorizontal: 15, paddingTop: 13, paddingBottom: 10, textAlignVertical: "top" }} />
       </View>
