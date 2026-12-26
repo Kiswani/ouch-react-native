@@ -1,12 +1,13 @@
 {
   "name": "ouch-react-native",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "In-app bug reporting for Ouch. Testers report from inside your app; a screenshot, requests, logs and device details are attached.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "files": [
     "lib",
     "src",
+    "assets",
     "README.md",
     "LICENSE"
   ],
@@ -15,8 +16,8 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "node test/payload.test.mjs",
-    "prepublishOnly": "tsc && node test/payload.test.mjs"
+    "test": "node test/payload.test.mjs && node test/pick.test.mjs",
+    "prepublishOnly": "tsc && node test/payload.test.mjs && node test/pick.test.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
